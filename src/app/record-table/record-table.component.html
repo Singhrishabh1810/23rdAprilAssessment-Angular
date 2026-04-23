@@ -1,0 +1,54 @@
+<div class="m-2 p-2">
+  <h2 class="text-center">Bank Transactions</h2>
+
+  
+  <div class="d-flex align-items-center mb-3 gap-2">
+    <label class="fw-bold me-2">Filter by Date:</label>
+    <input
+      type="date"
+      class="form-control w-auto"
+      [(ngModel)]="selectedDate"
+      data-testid="date-input"
+    />
+    <button
+      class="btn btn-primary ms-2"
+      (click)="filterByDate()"
+      data-testid="filter-btn"
+    >
+      Filter
+    </button>
+  </div>
+
+
+  <table class="table table-bordered table-striped">
+    <thead class="table-dark">
+      <tr>
+        <th>Date</th>
+        <th>Description</th>
+        <th>Type</th>
+        <th>Balance</th>
+        <th
+          style="cursor: pointer;"
+          (click)="sortByAmount()"
+          data-testid="amount-header"
+        >
+          Amount ($) &#9650;
+        </th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let t of displayedTransactions" data-testid="transaction-row">
+        <td>{{ t.date }}</td>
+        <td>{{ t.description }}</td>
+        <td>{{ t.type }}</td>
+        <td>{{ t.balance }}</td>
+        <td>{{ t.amount | number:'1.2-2' }}</td>
+      </tr>
+      <tr *ngIf="displayedTransactions.length === 0">
+        <td colspan="5" class="text-center text-muted">
+          No transactions found for the selected date.
+        </td>
+      </tr>
+    </tbody>
+  </table>
+</div>
